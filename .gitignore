@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Environment/secrets
+.env
+.env.*
+!.env.example
+
+# Reports/logs
+reports/*
+logs/*
+!reports/.gitkeep
+!logs/.gitkeep
+
+# Test artifacts
+*.log

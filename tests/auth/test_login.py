@@ -29,9 +29,16 @@ def test_login():
     print("\nStatus Code:", response.status_code)
     print("Response:", response.text)
 
-    assert response.status_code == 200
+    assert response.status_code == 200, (
+        f"Expected status code 200, but received {response.status_code}. "
+        f"Response: {response.text}"
+    )
 
     response_data = response.json()
 
-    assert response_data["status"] == "success"
-    assert response_data["data"]["access_token"]
+    assert response_data["status"] == "success", (
+        f"Login status was not successful. Response: {response_data}"
+    )
+    assert response_data["data"]["access_token"], (
+        "Access token is missing from the login response"
+    )
